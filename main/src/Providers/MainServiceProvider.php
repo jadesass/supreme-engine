@@ -19,7 +19,6 @@ class MainServiceProvider extends ServiceProvider
 
         $this->prepareMissingAliases();
 
-        $this->app->singleton('core.app-fonts', AppFont::class);
     }
 
     public function boot(): void {}

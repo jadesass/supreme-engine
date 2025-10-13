@@ -6,14 +6,14 @@ use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
 use Symfony\Component\Console\Attribute\AsCommand;
 
-#[AsCommand('kernery:log:clear', 'Clear all log files within the storag/logs')]
+#[AsCommand('kernery:log:clear', 'Clear all log files within the storage/logs')]
 class DeleteLogCommand extends Command
 {
     public function handle(Filesystem $filesystem): int
     {
         $logDirectory = storage_path('logs');
 
-        if ($filesystem->isDirectory($logDirectory)) {
+        if (!$filesystem->isDirectory($logDirectory)) {
 
             return self::FAILURE;
         }
@@ -24,7 +24,7 @@ class DeleteLogCommand extends Command
 
             $this->components->info('No logs file found');
 
-            return self::SUCCESS;
+            return self::FAILURE;
 
         }
 

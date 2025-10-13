@@ -25,7 +25,7 @@ trait CanComponent
         static::$components[$name] = compact('view', 'signature');
     }
 
-    protected function renderComponent($name, array $arguments)
+    protected function renderComponent($name, array $arguments): HtmlString
     {
         $component = static::$components[$name];
 

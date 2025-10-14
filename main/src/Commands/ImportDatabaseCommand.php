@@ -14,7 +14,7 @@ use Symfony\Component\Console\Input\InputArgument;
 
 use function Laravel\Prompts\confirm;
 
-#[AsCommand('kernery:db:import', 'Import database from SQL file in path.')]
+#[AsCommand('kernery:db:import', 'Import database from SQL file in database path.')]
 class ImportDatabaseCommand extends Command
 {
     public function handle(): int

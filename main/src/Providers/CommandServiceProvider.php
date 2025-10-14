@@ -3,11 +3,12 @@
 namespace Kernery\Main\Providers;
 
 use Illuminate\Foundation\Console\AboutCommand;
-use Kernery\Main\Commands\DeleteLogCommand;
+use Kernery\Main\Commands\AppCleanupCommand;
+use Kernery\Main\Commands\CleanupLogCommand;
 use Kernery\Main\Commands\ExportDatabaseCommand;
 use Kernery\Main\Commands\FetchAndLoadFontCommand;
 use Kernery\Main\Commands\ImportDatabaseCommand;
-use Kernery\Main\Commands\RefreshAppCommand;
+use Kernery\Main\Commands\OptimizeCacheCommand;
 use Kernery\Main\Supports\ServiceProvider;
 
 class CommandServiceProvider extends ServiceProvider
@@ -19,11 +20,12 @@ class CommandServiceProvider extends ServiceProvider
         }
 
         $this->commands([
-            DeleteLogCommand::class,
+            CleanupLogCommand::class,
             ExportDatabaseCommand::class,
-            RefreshAppCommand::class,
+            AppCleanupCommand::class,
             ImportDatabaseCommand::class,
             FetchAndLoadFontCommand::class,
+            OptimizeCacheCommand::class,
         ]);
 
         AboutCommand::add('About Kernery', fn () => [

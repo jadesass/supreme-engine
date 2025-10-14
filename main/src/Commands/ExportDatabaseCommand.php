@@ -10,7 +10,7 @@ use Symfony\Component\Process\Process;
 
 use function Laravel\Prompts\confirm;
 
-#[AsCommand('kernery:db:export', 'Export application database to SQL file within the app.')]
+#[AsCommand('kernery:db:export', 'Export application database to SQL file in database path.')]
 class ExportDatabaseCommand extends Command
 {
     public function handle(): int
@@ -77,7 +77,7 @@ class ExportDatabaseCommand extends Command
 
         } catch (Exception $exception) {
 
-            $this->components->error('Error during database export');
+            $this->components->error('Error during database export.');
 
             $this->components->error($exception->getMessage());
         }

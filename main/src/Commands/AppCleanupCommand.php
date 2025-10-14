@@ -9,8 +9,8 @@ use Symfony\Component\Console\Attribute\AsCommand;
 
 use function Laravel\Prompts\confirm;
 
-#[AsCommand('kernery:refresh', 'Cleanup all records from the database except the core system records that is needed to keep the app running.')]
-class RefreshAppCommand extends Command
+#[AsCommand('kernery:app:cleanup', 'Cleanup all records from the database except the core system records that is needed to keep the app running.')]
+class AppCleanupCommand extends Command
 {
     public function handle(RefreshDatabaseService $refreshDatabaseService): int
     {
@@ -20,13 +20,13 @@ class RefreshAppCommand extends Command
                 return self::FAILURE;
             }
 
-            $this->components->task('Refreshing DB...', fn () => $refreshDatabaseService->executeService());
+            $this->components->task('Running DB cleanup service', fn () => $refreshDatabaseService->executeService());
 
-            $this->components->info('✔ Database refresh sucessful');
+            $this->components->info('✔ Application cleanup sucessful!');
 
         } catch (Exception $exception) {
 
-            $this->components->error('✖️ Error during app refresh');
+            $this->components->error('Error during cleanup operation.');
 
             $this->components->error($exception->getMessage());
         }

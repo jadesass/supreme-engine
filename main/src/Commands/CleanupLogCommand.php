@@ -6,8 +6,8 @@ use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
 use Symfony\Component\Console\Attribute\AsCommand;
 
-#[AsCommand('kernery:log:clear', 'Clear all log files within the storage/logs')]
-class DeleteLogCommand extends Command
+#[AsCommand('kernery:log:cleanup', 'Cleanup all log files within the storage/logs')]
+class CleanupLogCommand extends Command
 {
     public function handle(Filesystem $filesystem): int
     {
@@ -22,7 +22,7 @@ class DeleteLogCommand extends Command
 
         if (empty($allLogs)) {
 
-            $this->components->info('No logs file found');
+            $this->components->info('No log file found.');
 
             return self::FAILURE;
 
@@ -30,14 +30,14 @@ class DeleteLogCommand extends Command
 
         $this->newLine();
 
-        $this->components->task('Deleting log files in progress...', function () use ($allLogs, $filesystem) {
+        $this->components->task('Cleanup log files in progress', function () use ($allLogs, $filesystem) {
             foreach ($allLogs as $file) {
                 $this->components->info(sprintf('Deleting [%s]', $file->getPathname()));
                 $filesystem->delete($file->getPathname());
             }
         });
 
-        $this->components->info('✔ Deleted log files successfully!');
+        $this->components->info('✔ Log files cleanup successful!');
 
         return self::SUCCESS;
 

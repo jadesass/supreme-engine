@@ -18,7 +18,6 @@ return new class extends Migration
             $table->string('action_label')->nullable();
             $table->string('description', 400)->nullable();
             $table->string('permission')->nullable();
-            $table->string('sound')->nullable();
             $table->timestamp('read_at')->nullable();
             $table->timestamps();
         });

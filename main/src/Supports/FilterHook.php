@@ -2,7 +2,7 @@
 
 namespace Kernery\Main\Supports;
 
-class HookFilter extends ActionHookEvent
+class FilterHook extends ActionHookEvent
 {
     public function fire(string $action, array $args)
     {

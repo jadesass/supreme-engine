@@ -2,7 +2,7 @@
 
 namespace Kernery\Main\Supports;
 
-class HookAction extends ActionHookEvent
+class ActionHook extends ActionHookEvent
 {
     public function fire(string $action, array $args): void
     {

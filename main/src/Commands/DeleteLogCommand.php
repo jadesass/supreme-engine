@@ -13,7 +13,7 @@ class DeleteLogCommand extends Command
     {
         $logDirectory = storage_path('logs');
 
-        if (!$filesystem->isDirectory($logDirectory)) {
+        if (! $filesystem->isDirectory($logDirectory)) {
 
             return self::FAILURE;
         }

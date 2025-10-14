@@ -29,3 +29,24 @@ if (! function_exists('db_path')) {
         return source_path('database' . ($path ? DIRECTORY_SEPARATOR . ltrim($path, DIRECTORY_SEPARATOR) : ''));
     }
 }
+
+if (! function_exists('get_core_version')) {
+    function get_core_version(): string
+    {
+        return '';
+    }
+}
+
+if (! function_exists('get_minimum_php_version')) {
+    function get_minimum_php_version(): string
+    {
+        return '';
+    }
+}
+
+if (! function_exists('get_app_version')) {
+    function get_app_version(): string
+    {
+        return '';
+    }
+}

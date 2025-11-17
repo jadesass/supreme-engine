@@ -27,7 +27,7 @@ class CommandServiceProvider extends ServiceProvider
             ImportDatabaseCommand::class,
             FetchAndLoadFontCommand::class,
             OptimizeCacheCommand::class,
-            InstallAppCommand::class
+            InstallAppCommand::class,
         ]);
 
         AboutCommand::add('About Kernery', fn () => [

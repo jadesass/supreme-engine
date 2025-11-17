@@ -6,12 +6,13 @@ use Illuminate\Console\Command;
 use Symfony\Component\Console\Attribute\AsCommand;
 
 use function Laravel\Prompts\confirm;
+
 #[AsCommand('kernery:install', 'Install, publish and migrate app.')]
-class InstallAppCommand extends Command 
+class InstallAppCommand extends Command
 {
     public function handle()
     {
-        if (!confirm('Do you want to proceed with the installation process?', false)) {
+        if (! confirm('Do you want to proceed with the installation process?', false)) {
 
             return self::FAILURE;
         }

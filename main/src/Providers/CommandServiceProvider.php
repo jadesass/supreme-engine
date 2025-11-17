@@ -8,6 +8,7 @@ use Kernery\Main\Commands\CleanupLogCommand;
 use Kernery\Main\Commands\ExportDatabaseCommand;
 use Kernery\Main\Commands\FetchAndLoadFontCommand;
 use Kernery\Main\Commands\ImportDatabaseCommand;
+use Kernery\Main\Commands\InstallAppCommand;
 use Kernery\Main\Commands\OptimizeCacheCommand;
 use Kernery\Main\Supports\ServiceProvider;
 
@@ -26,10 +27,11 @@ class CommandServiceProvider extends ServiceProvider
             ImportDatabaseCommand::class,
             FetchAndLoadFontCommand::class,
             OptimizeCacheCommand::class,
+            InstallAppCommand::class
         ]);
 
         AboutCommand::add('About Kernery', fn () => [
-            'Core version' => app_core_version(),
+            'Core version' => get_core_version(),
             'App version' => env('APP_VERSION', '0.1.0'),
         ]);
     }
